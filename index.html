@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Password Strength Checker</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+
+body{
+    background:linear-gradient(135deg,#667eea,#764ba2);
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.container{
+    width:90%;
+    max-width:400px;
+    background:#fff;
+    padding:25px;
+    border-radius:20px;
+    box-shadow:0 10px 25px rgba(0,0,0,0.2);
+}
+
+h2{
+    text-align:center;
+    margin-bottom:20px;
+    color:#333;
+}
+
+input{
+    width:100%;
+    padding:14px;
+    border:2px solid #ddd;
+    border-radius:10px;
+    font-size:16px;
+    outline:none;
+}
+
+button{
+    width:100%;
+    margin-top:15px;
+    padding:14px;
+    border:none;
+    border-radius:10px;
+    background:#667eea;
+    color:white;
+    font-size:16px;
+    cursor:pointer;
+}
+
+button:hover{
+    opacity:0.9;
+}
+
+#result{
+    margin-top:20px;
+    text-align:center;
+    font-size:20px;
+    font-weight:bold;
+}
+
+.progress{
+    width:100%;
+    height:10px;
+    background:#ddd;
+    border-radius:20px;
+    margin-top:15px;
+    overflow:hidden;
+}
+
+.bar{
+    height:100%;
+    width:0%;
+    transition:0.5s;
+}
+
+.rules{
+    margin-top:15px;
+    font-size:14px;
+    color:#555;
+}
+
+.rules p{
+    margin:5px 0;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>🔐 Password Strength Checker</h2>
+
+<input type="password" id="password" placeholder="Enter Password">
+
+<button onclick="checkPassword()">Check Strength</button>
+
+<div class="progress">
+<div class="bar" id="bar"></div>
+</div>
+
+<div id="result"></div>
+
+<div class="rules">
+<p>✔ Minimum 8 Characters</p>
+<p>✔ Uppercase Letter</p>
+<p>✔ Lowercase Letter</p>
+<p>✔ Number</p>
+<p>✔ Special Character</p>
+</div>
+
+</div>
+
+<script>
+
+function checkPassword(){
+
+let password=document.getElementById("password").value;
+
+let score=0;
+
+if(password.length>=8) score++;
+if(/[A-Z]/.test(password)) score++;
+if(/[a-z]/.test(password)) score++;
+if(/[0-9]/.test(password)) score++;
+if(/[!@#$%^&*(),.?":{}|<>]/.test(password)) score++;
+
+let result=document.getElementById("result");
+let bar=document.getElementById("bar");
+
+if(score<=2){
+result.innerHTML="❌ Weak Password";
+result.style.color="red";
+bar.style.width="33%";
+bar.style.background="red";
+}
+else if(score<=4){
+result.innerHTML="⚠ Medium Password";
+result.style.color="orange";
+bar.style.width="66%";
+bar.style.background="orange";
+}
+else{
+result.innerHTML="✅ Strong Password";
+result.style.color="green";
+bar.style.width="100%";
+bar.style.background="green";
+}
+
+}
+
+</script>
+
+</body>
+</html>
